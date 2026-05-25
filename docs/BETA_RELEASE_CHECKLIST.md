@@ -15,7 +15,7 @@ Use this checklist before sharing Codex Bookshelf outside the private workspace.
 - [x] First install imports real Codex session history by default instead of demo data.
 - [x] Session recovery contract is documented.
 - [x] Multi-computer exchange route is documented and has export/list/scheduled-task helpers.
-- [ ] Create the public GitHub repository at `https://github.com/claudiomartinsosa75-lgtm/codex-bookshelf`.
+- [x] Create the public GitHub repository at `https://github.com/claudiomartinsosa75-lgtm/codex-bookshelf`.
 - [ ] Re-run the privacy scan after the final repository name and screenshots are set.
 - [ ] Install the plugin from Codex Desktop using the local marketplace flow.
 - [ ] One external tester completes install + core workflow without help in under 10 minutes.
@@ -35,6 +35,7 @@ Use this checklist before sharing Codex Bookshelf outside the private workspace.
 - [x] Add GitHub issue templates for beta feedback and bugs.
 - [ ] Add beta package GitHub Actions workflow after GitHub token has `workflow` scope.
 - [x] Add public launch post and release notes draft.
+- [x] Publish prerelease `v0.1.0-beta.1` with ZIP artifact.
 
 ## Nice To Have
 
