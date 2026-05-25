@@ -1,0 +1,16 @@
+{
+  "name": "Codex Bookshelf",
+  "short_name": "Bookshelf",
+  "description": "A local visual library for Codex session history.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F4EC",
+  "theme_color": "#0F766E",
+  "icons": [
+    {
+      "src": "./assets/bookshelf-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

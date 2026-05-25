@@ -1,0 +1,20 @@
+{
+  "name": "codex-bookshelf",
+  "interface": {
+    "displayName": "Codex Bookshelf"
+  },
+  "plugins": [
+    {
+      "name": "codex-bookshelf",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-bookshelf"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

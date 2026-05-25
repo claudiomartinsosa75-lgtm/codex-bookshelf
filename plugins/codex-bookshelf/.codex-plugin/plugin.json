@@ -1,0 +1,46 @@
+{
+  "name": "codex-bookshelf",
+  "version": "0.1.0-beta.1",
+  "description": "Codex-native memory helper: recover local Codex history, search prior sessions, create context packs, and open the Bookshelf workbench when needed.",
+  "author": {
+    "name": "Codex Bookshelf contributors"
+  },
+  "homepage": "https://github.com/claudiomartinsosa75-lgtm/codex-bookshelf",
+  "repository": "https://github.com/claudiomartinsosa75-lgtm/codex-bookshelf",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "bookshelf",
+    "sessions",
+    "memory",
+    "search",
+    "library"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Bookshelf",
+    "shortDescription": "Recover and reuse your local Codex memory",
+    "longDescription": "Codex Bookshelf is the Codex-native entry point to a local session memory system. From the current Codex conversation, it recovers local history, searches past sessions, organizes recent work, prepares context packs, and opens the Bookshelf workbench when deeper browsing is needed.",
+    "developerName": "Codex Bookshelf contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
+    "websiteURL": "https://github.com/claudiomartinsosa75-lgtm/codex-bookshelf",
+    "privacyPolicyURL": "https://github.com/claudiomartinsosa75-lgtm/codex-bookshelf/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/claudiomartinsosa75-lgtm/codex-bookshelf/blob/main/TERMS.md",
+    "defaultPrompt": [
+      "Recover my Codex history",
+      "Search my Codex session library",
+      "Create a context pack"
+    ],
+    "brandColor": "#0F766E",
+    "composerIcon": "./assets/codex-bookshelf-icon.png",
+    "logo": "./assets/codex-bookshelf-logo.svg",
+    "screenshots": [
+      "./assets/codex-bookshelf-demo.png"
+    ]
+  }
+}

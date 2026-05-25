@@ -1,0 +1,16 @@
+{
+  "areas": [
+    {
+      "name": "Work",
+      "keywords": ["client", "project", "meeting", "report"]
+    },
+    {
+      "name": "Personal",
+      "keywords": ["personal", "home", "learning"]
+    },
+    {
+      "name": "Research",
+      "keywords": ["research", "notes", "source", "paper"]
+    }
+  ]
+}

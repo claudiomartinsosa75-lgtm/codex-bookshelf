@@ -1,0 +1,10 @@
+interface:
+  display_name: "Codex Bookshelf"
+  short_description: "Recover and reuse your local Codex memory"
+  icon_small: "./assets/bookshelf-icon.svg"
+  icon_large: "./assets/bookshelf-icon.svg"
+  brand_color: "#0F766E"
+  default_prompt: "Use $codex-bookshelf to recover my Codex history and create context for this thread."
+
+policy:
+  allow_implicit_invocation: true

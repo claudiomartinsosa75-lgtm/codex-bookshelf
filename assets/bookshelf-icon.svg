@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Codex Bookshelf">
+  <defs>
+    <linearGradient id="bg" x1="28" y1="26" x2="232" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#12312d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="56" y1="78" x2="200" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f3d28b"/>
+      <stop offset="1" stop-color="#b98238"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <path d="M54 190h148v14H54z" fill="#f7efe0" opacity=".95"/>
+  <path d="M62 72h18v112H62z" rx="5" fill="#f7efe0"/>
+  <path d="M86 58h20v126H86z" rx="5" fill="#b98238"/>
+  <path d="M112 82h18v102h-18z" rx="5" fill="#f7efe0"/>
+  <path d="M138 66h22v118h-22z" rx="5" fill="#d85d3f"/>
+  <path d="M166 92h18v92h-18z" rx="5" fill="#f7efe0"/>
+  <path d="M63 96h16M63 160h16M89 86h14M89 154h14M141 92h16M141 154h16M169 122h12" stroke="#12312d" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <path d="M196 72c-14 7-28 9-41 8 10-7 18-18 22-32 7 9 13 17 19 24z" fill="url(#gold)"/>
+  <path d="M190 78c-9 8-17 17-25 28" fill="none" stroke="#f7efe0" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="196" cy="72" r="6" fill="#f7efe0"/>
+</svg>

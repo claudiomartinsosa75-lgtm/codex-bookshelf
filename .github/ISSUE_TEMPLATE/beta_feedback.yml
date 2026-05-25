@@ -1,0 +1,67 @@
+name: Beta feedback
+description: Share install and first-use feedback from the Codex Bookshelf beta.
+title: "[Beta feedback]: "
+labels: ["beta-feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing Codex Bookshelf. Please remove private paths, session text, tokens, and client names before posting.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Codex Desktop/CLI version if known, and install method.
+      placeholder: "Windows 11, Codex Desktop, ZIP install"
+    validations:
+      required: true
+  - type: dropdown
+    id: install_result
+    attributes:
+      label: Install result
+      options:
+        - Installed cleanly
+        - Installed with confusion
+        - Failed to install
+        - Only tried demo mode
+    validations:
+      required: true
+  - type: dropdown
+    id: recovery_result
+    attributes:
+      label: Recovery result
+      options:
+        - Found useful Codex sessions
+        - Found sessions but not useful yet
+        - Found no sessions
+        - Did not reach recovery
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What did you try?
+      description: Briefly describe the recovery, search, and context-pack steps you completed.
+    validations:
+      required: true
+  - type: textarea
+    id: friction
+    attributes:
+      label: First confusing or broken step
+      description: The earliest place where the beta felt unclear, slow, or broken.
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy expectations
+      description: Did the local-first/privacy model feel clear? Anything concerning?
+    validations:
+      required: false
+  - type: textarea
+    id: value
+    attributes:
+      label: Would you use it again?
+      description: Say whether CB helped recover useful work, and when you would use it again.
+    validations:
+      required: false

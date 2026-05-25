@@ -1,0 +1,14 @@
+data/
+library/
+bookshelf-output/
+exports/
+logs/
+dist/
+codex-bookshelf.config.json
+*.local.json
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+__pycache__/
+.venv/
+.env

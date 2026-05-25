@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a reproducible Codex Bookshelf beta problem.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please sanitize logs before posting. Do not include private session text, secrets, tokens, cookies, or client names.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Windows 11, PowerShell 5.1, Python 3.12, Codex Desktop"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Installed from ZIP
+        2. Ran install_codex_bookshelf.ps1
+        3. Restarted Codex Desktop
+        4. Ran Recover my Codex history
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include sanitized error output if available.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: Anything else that helps reproduce the issue.
+    validations:
+      required: false
