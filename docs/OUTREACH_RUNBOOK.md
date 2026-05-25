@@ -6,6 +6,14 @@ Use this before contacting anyone about Codex Bookshelf.
 
 Do not ask for promotion first. Ask for one honest technical test.
 
+Before sending the first message, run:
+
+```powershell
+python tools/verify_recovery_integrity.py
+```
+
+Do not contact testers if recovery only stores titles/dates, if transcript search fails, or if the release ZIP has not been rebuilt after recovery changes.
+
 ## Batch 1
 
 Send 5 messages maximum:

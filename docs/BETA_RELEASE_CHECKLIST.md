@@ -36,6 +36,8 @@ Use this checklist before sharing Codex Bookshelf outside the private workspace.
 - [ ] Add beta package GitHub Actions workflow after GitHub token has `workflow` scope.
 - [x] Add public launch post and release notes draft.
 - [x] Publish prerelease `v0.1.0-beta.1` with ZIP artifact.
+- [x] Run pre-outreach recovery audit.
+- [x] Verify full transcript storage, transcript search, context-pack transcript inclusion, and secret redaction.
 
 ## Nice To Have
 

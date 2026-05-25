@@ -72,6 +72,7 @@ def ask_areas() -> list[dict[str, object]]:
 def default_config(repo_root: Path, assume_yes: bool) -> dict[str, object]:
     repo_root = Path(__file__).resolve().parents[1]
     default_sessions = str(user_home() / ".codex" / "sessions")
+    default_archived = user_home() / ".codex" / "archived_sessions"
     default_output = str(repo_root / "bookshelf-output")
 
     if assume_yes:
@@ -81,6 +82,8 @@ def default_config(repo_root: Path, assume_yes: bool) -> dict[str, object]:
             {"name": "Research", "keywords": ["research", "notes", "source", "paper"]},
         ]
         session_roots = [default_sessions]
+        if default_archived.exists():
+            session_roots.append(str(default_archived))
         output_root = default_output
     else:
         session_roots = ask_session_roots(default_sessions)

@@ -40,6 +40,7 @@ A conversation is recovered when Bookshelf stores:
 - Referenced file paths where detected.
 - Tool names where detected.
 - Imported user/assistant transcript.
+- Full imported user/assistant message text in `conversation`, with common API-key/token patterns redacted.
 
 ## Verification
 
@@ -59,6 +60,18 @@ bookshelf-output/data/sessions.json
 ```
 
 Every imported record should include `source_path` and `message_count`.
+
+Run the integrity check before outreach or release:
+
+```powershell
+python tools/verify_recovery_integrity.py
+```
+
+Expected result:
+
+```text
+Recovery integrity check passed: full transcript stored, searched, context-packed, and secrets redacted.
+```
 
 ## Known Boundaries
 

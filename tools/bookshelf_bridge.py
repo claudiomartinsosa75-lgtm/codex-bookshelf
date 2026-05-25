@@ -24,6 +24,7 @@ import bookshelf_search
 
 HOST = "127.0.0.1"
 PORT = 8765
+MAX_CONTEXT_TRANSCRIPT_CHARS = 50000
 
 
 def load_records(root: Path) -> list[dict]:
@@ -47,6 +48,10 @@ def find_record(root: Path, session_id: str) -> dict | None:
 
 
 def record_context(record: dict) -> dict:
+    transcript = []
+    for item in record.get("conversation") or []:
+        if isinstance(item, dict) and item.get("text"):
+            transcript.append(f"{item.get('role', 'message')}: {item.get('text')}")
     return {
         "id": record.get("id"),
         "title": record.get("title"),
@@ -57,6 +62,7 @@ def record_context(record: dict) -> dict:
         "first_prompt": compact(record.get("first_prompt"), 1200),
         "last_user_message": compact(record.get("last_user_message"), 1200),
         "last_assistant_message": compact(record.get("last_assistant_message"), 1600),
+        "transcript_excerpt": compact(transcript, MAX_CONTEXT_TRANSCRIPT_CHARS),
         "paths": (record.get("paths") or [])[:12],
         "href": record.get("href"),
     }
@@ -95,6 +101,9 @@ def build_context_pack(root: Path, session_ids: list[str]) -> dict:
             "",
             "Last assistant message:",
             record["last_assistant_message"] or "No last assistant message.",
+            "",
+            "Transcript excerpt:",
+            record["transcript_excerpt"] or "No transcript excerpt.",
             "",
         ])
         if record["paths"]:

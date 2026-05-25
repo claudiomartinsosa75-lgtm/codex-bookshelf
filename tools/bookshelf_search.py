@@ -31,6 +31,9 @@ def searchable(record: dict[str, Any]) -> str:
             parts.extend(str(item) for item in value)
         else:
             parts.append(str(value or ""))
+    for message in record.get("conversation") or []:
+        if isinstance(message, dict):
+            parts.append(str(message.get("text") or ""))
     return "\n".join(parts)
 
 

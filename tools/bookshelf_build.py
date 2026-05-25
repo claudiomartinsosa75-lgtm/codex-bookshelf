@@ -104,6 +104,26 @@ def clean_text(value: object, limit: int | None = None) -> str:
     return text
 
 
+SECRET_PATTERNS = [
+    re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9_-]{16,}\b"),
+    re.compile(r"\bgh[opsu]_[A-Za-z0-9_]{16,}\b"),
+    re.compile(r"(?i)\b(OPENAI_API_KEY|ANTHROPIC_API_KEY|GITHUB_TOKEN|GH_TOKEN)\s*=\s*[^\s\"']+"),
+    re.compile(r"(?i)\b(Bearer\s+)[A-Za-z0-9._~+/=-]{20,}"),
+]
+
+
+def redact_secrets(text: str) -> str:
+    redacted = text
+    for pattern in SECRET_PATTERNS:
+        if pattern.pattern.startswith("(?i)\\b(") and "Bearer" not in pattern.pattern:
+            redacted = pattern.sub(lambda match: f"{match.group(1)}=[REDACTED]", redacted)
+        elif "Bearer" in pattern.pattern:
+            redacted = pattern.sub(lambda match: f"{match.group(1)}[REDACTED]", redacted)
+        else:
+            redacted = pattern.sub("[REDACTED_SECRET]", redacted)
+    return redacted
+
+
 def is_session_scaffold(text: str) -> bool:
     stripped = text.lstrip()
     return (
@@ -210,6 +230,7 @@ def parse_codex_session(path: Path, areas: list[dict[str, Any]], session_index: 
             if kind == "message" and role in {"user", "assistant"}:
                 text = content_text(payload.get("content"))
                 if text and not is_session_scaffold(text):
+                    text = redact_secrets(text)
                     messages.append({"role": str(role), "text": text})
                     all_text.append(text)
             elif kind == "function_call":
@@ -229,6 +250,7 @@ def parse_codex_session(path: Path, areas: list[dict[str, Any]], session_index: 
             else:
                 continue
             if text and not is_session_scaffold(text) and (not messages or messages[-1].get("text") != text):
+                text = redact_secrets(text)
                 messages.append({"role": role, "text": text})
                 all_text.append(text)
 
@@ -259,7 +281,7 @@ def parse_codex_session(path: Path, areas: list[dict[str, Any]], session_index: 
         "source_path": str(path),
         "message_count": len(messages),
         "conversation": [
-            {"role": item["role"], "text": clean_text(item["text"], 5000)}
+            {"role": item["role"], "text": item["text"]}
             for item in messages
             if item.get("text")
         ],
