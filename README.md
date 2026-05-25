@@ -6,6 +6,22 @@ Codex Bookshelf is a local-first memory library for Codex session history. It tu
 
 The goal is simple: recover useful Codex work without uploading your private session archive anywhere.
 
+## Ownership And Project Boundary
+
+Codex Bookshelf is published as an early public technical beta by Claudio Martin Sosa and Codex Bookshelf contributors.
+
+The repository contains the local-first CB Base beta: recovery, search, demo data, local plugin entry, and context-pack workflows.
+
+The following are intentionally not part of this public beta unless they are later released here:
+
+- CB Pro commercial features;
+- hosted/cloud sync services;
+- advanced multi-conversation intelligence;
+- direct OpenAI API product modules;
+- private roadmap experiments, prompts, tester notes, and unpublished UX systems.
+
+The code in this repository is available under the MIT License. The `Codex Bookshelf`, `CB`, and `CB Pro` names, positioning, visual identity, roadmap language, and product narrative are project identifiers. See [NOTICE.md](NOTICE.md), [TRADEMARKS.md](TRADEMARKS.md), and [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Who This Beta Is For
 
 This beta is for people already using Codex Desktop or Codex CLI heavily enough to have useful local session history.
